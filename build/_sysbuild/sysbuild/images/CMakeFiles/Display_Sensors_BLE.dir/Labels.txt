@@ -1,0 +1,13 @@
+# Target labels
+ Display_Sensors_BLE
+# Source files and their labels
+D:/GitHub/Display_Sensors_BLE/build/_sysbuild/sysbuild/images/CMakeFiles/Display_Sensors_BLE
+D:/GitHub/Display_Sensors_BLE/build/_sysbuild/sysbuild/images/CMakeFiles/Display_Sensors_BLE.rule
+D:/GitHub/Display_Sensors_BLE/build/_sysbuild/sysbuild/images/CMakeFiles/Display_Sensors_BLE-complete.rule
+D:/GitHub/Display_Sensors_BLE/build/_sysbuild/sysbuild/images/Display_Sensors_BLE-prefix/src/Display_Sensors_BLE-stamp/Display_Sensors_BLE-build.rule
+D:/GitHub/Display_Sensors_BLE/build/_sysbuild/sysbuild/images/Display_Sensors_BLE-prefix/src/Display_Sensors_BLE-stamp/Display_Sensors_BLE-configure.rule
+D:/GitHub/Display_Sensors_BLE/build/_sysbuild/sysbuild/images/Display_Sensors_BLE-prefix/src/Display_Sensors_BLE-stamp/Display_Sensors_BLE-download.rule
+D:/GitHub/Display_Sensors_BLE/build/_sysbuild/sysbuild/images/Display_Sensors_BLE-prefix/src/Display_Sensors_BLE-stamp/Display_Sensors_BLE-install.rule
+D:/GitHub/Display_Sensors_BLE/build/_sysbuild/sysbuild/images/Display_Sensors_BLE-prefix/src/Display_Sensors_BLE-stamp/Display_Sensors_BLE-mkdir.rule
+D:/GitHub/Display_Sensors_BLE/build/_sysbuild/sysbuild/images/Display_Sensors_BLE-prefix/src/Display_Sensors_BLE-stamp/Display_Sensors_BLE-patch.rule
+D:/GitHub/Display_Sensors_BLE/build/_sysbuild/sysbuild/images/Display_Sensors_BLE-prefix/src/Display_Sensors_BLE-stamp/Display_Sensors_BLE-update.rule

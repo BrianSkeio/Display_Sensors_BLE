@@ -1,0 +1,150 @@
+/*
+ * Waveshare 1.69inch LCD Module (ST7789V2, 240x280) on nRF52840 DK (PCA10056)
+ * NCS v2.8.0 / Zephyr 3.7.99  (ST7789V uses the MIPI DBI driver class)
+ *
+ * Wiring (LCD -> nRF52840 DK):
+ *   DIN (MOSI) -> P1.13 (Arduino D11)
+ *   CLK (SCK)  -> P1.15 (Arduino D13)
+ *   CS         -> P1.12 (Arduino D10)
+ *   DC         -> P1.11 (Arduino D9)
+ *   RST        -> P1.10 (Arduino D8)
+ *   BL         -> VDD (always on)   [or P1.08 / D7 if you want GPIO/PWM control]
+ *   VCC / GND  -> 5V or VDD / GND
+ *
+ * Place this file in the application root as: nrf52840dk_nrf52840.overlay
+ */
+
+#include <zephyr/dt-bindings/mipi_dbi/mipi_dbi.h>
+
+/ {
+	chosen {
+		zephyr,display = &st7789v;
+	};
+
+	mipi_dbi {
+		compatible = "zephyr,mipi-dbi-spi";
+		spi-dev = <&arduino_spi>;
+		dc-gpios = <&gpio1 11 GPIO_ACTIVE_HIGH>;   /* P1.11 / D9  */
+		reset-gpios = <&gpio1 10 GPIO_ACTIVE_LOW>; /* P1.10 / D8  */
+		write-only;                                /* MISO not connected */
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		st7789v: st7789v@0 {
+			compatible = "sitronix,st7789v";
+			reg = <0>;
+			mipi-max-frequency = <16000000>; /* start at 8 MHz, raise later */
+			mipi-mode = <MIPI_DBI_MODE_SPI_4WIRE>;
+			mipi-cpol;
+			mipi-cpha;
+
+			/* Panel geometry: 240x280 glass, 20-row offset in controller RAM
+			 * (same as Waveshare LCD_SetCursor(): Ystart + 20, portrait mode) */
+			width = <240>;
+			height = <280>;
+			x-offset = <0>;
+			y-offset = <20>;
+
+			/* Values taken from Waveshare LCD_Driver.cpp (LCD_Init) */
+			mdac = <0x00>;      /* 0x36 MADCTL, portrait, RGB order */
+			colmod = <0x05>;    /* 0x3A RGB565 */
+			gamma = <0x01>;
+			lcm = <0x2c>;       /* 0xC0 */
+			vcom = <0x35>;      /* 0xBB */
+			gctrl = <0x11>;     /* 0xB7 */
+			vrhs = <0x0d>;      /* 0xC3 */
+			vdvs = <0x20>;      /* 0xC4 */
+			porch-param = [0b 0b 00 33 35];                         /* 0xB2 */
+			cmd2en-param = [5a 69 02 01];
+			pwctrl1-param = [a4 a1];                                /* 0xD0 */
+			pvgam-param = [f0 06 0b 0a 09 26 29 33 41 18 16 15 29 2d]; /* 0xE0 */
+			nvgam-param = [f0 04 08 08 07 03 28 32 40 3b 19 18 2a 2e]; /* 0xE1 */
+			ram-param = [00 f0];
+			rgb-param = [cd 08 14];
+
+			/* Waveshare sends 0x21 (INVON); the Zephyr driver turns inversion
+			 * on by default. If colors look inverted, add: inversion-off; */
+		};
+	};
+};
+
+/* SPI3 (Arduino SPI): only SCK and MOSI are needed for the LCD */
+&pinctrl {
+	spi3_lcd_default: spi3_lcd_default {
+		group1 {
+			psels = <NRF_PSEL(SPIM_SCK, 1, 15)>,
+				<NRF_PSEL(SPIM_MOSI, 1, 13)>;
+		};
+	};
+
+	spi3_lcd_sleep: spi3_lcd_sleep {
+		group1 {
+			psels = <NRF_PSEL(SPIM_SCK, 1, 15)>,
+				<NRF_PSEL(SPIM_MOSI, 1, 13)>;
+			low-power-enable;
+		};
+	};
+};
+
+&arduino_spi {
+	status = "okay";
+	pinctrl-0 = <&spi3_lcd_default>;
+	pinctrl-1 = <&spi3_lcd_sleep>;
+	pinctrl-names = "default", "sleep";
+	cs-gpios = <&gpio1 12 GPIO_ACTIVE_LOW>; /* P1.12 / D10 */
+};
+
+&pinctrl {
+	pwm1_bl_default: pwm1_bl_default {
+		group1 {
+			psels = <NRF_PSEL(PWM_OUT0, 1, 8)>;
+		};
+	};
+
+	pwm1_bl_sleep: pwm1_bl_sleep {
+		group1 {
+			psels = <NRF_PSEL(PWM_OUT0, 1, 8)>;
+			low-power-enable;
+		};
+	};
+};
+
+&pwm1 {
+	status = "okay";
+	pinctrl-0 = <&pwm1_bl_default>;
+	pinctrl-1 = <&pwm1_bl_sleep>;
+	pinctrl-names = "default", "sleep";
+};
+
+/ {
+	backlight: backlight {
+		compatible = "pwm-leds";
+		bl_pwm: bl_pwm {
+			pwms = <&pwm1 0 PWM_KHZ(1) PWM_POLARITY_NORMAL>;
+		};
+	};
+};
+
+&arduino_i2c {
+	status = "okay";
+	clock-frequency = <I2C_BITRATE_STANDARD>;
+
+	bme280@77 {
+		compatible = "bosch,bme280";
+		reg = <0x77>;
+	};
+
+	ccs811@5b {
+		compatible = "ams,ccs811";
+		reg = <0x5b>;
+		/* WAK / RST are not wired. The driver needs these entries or it
+		 * crashes at boot; the pins are only toggled, nothing listens. */
+		wake-gpios = <&gpio1 7 GPIO_ACTIVE_LOW>;   /* P1.07 */
+		reset-gpios = <&gpio1 6 GPIO_ACTIVE_LOW>;  /* P1.06 */
+	};
+
+	vcnl4040@60 {
+		compatible = "vishay,vcnl4040";
+		reg = <0x60>;
+	};
+};
