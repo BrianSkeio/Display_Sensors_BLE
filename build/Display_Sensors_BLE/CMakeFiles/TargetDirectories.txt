@@ -309,6 +309,8 @@ D:/GitHub/Display_Sensors_BLE/build/Display_Sensors_BLE/modules/nrf/samples/comm
 D:/GitHub/Display_Sensors_BLE/build/Display_Sensors_BLE/modules/nrf/samples/common/mcumgr_bt_ota_dfu/CMakeFiles/rebuild_cache.dir
 D:/GitHub/Display_Sensors_BLE/build/Display_Sensors_BLE/modules/nrf/subsys/CMakeFiles/edit_cache.dir
 D:/GitHub/Display_Sensors_BLE/build/Display_Sensors_BLE/modules/nrf/subsys/CMakeFiles/rebuild_cache.dir
+D:/GitHub/Display_Sensors_BLE/build/Display_Sensors_BLE/modules/nrf/subsys/bootloader/bl_override/CMakeFiles/edit_cache.dir
+D:/GitHub/Display_Sensors_BLE/build/Display_Sensors_BLE/modules/nrf/subsys/bootloader/bl_override/CMakeFiles/rebuild_cache.dir
 D:/GitHub/Display_Sensors_BLE/build/Display_Sensors_BLE/modules/nrf/subsys/net/CMakeFiles/edit_cache.dir
 D:/GitHub/Display_Sensors_BLE/build/Display_Sensors_BLE/modules/nrf/subsys/net/CMakeFiles/rebuild_cache.dir
 D:/GitHub/Display_Sensors_BLE/build/Display_Sensors_BLE/modules/nrf/subsys/net/lib/CMakeFiles/edit_cache.dir

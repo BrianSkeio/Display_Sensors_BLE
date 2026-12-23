@@ -44,6 +44,12 @@ BYPRODUCT_KERNEL_ELF_NAME:FILEPATH=D:/GitHub/Display_Sensors_BLE/build/Display_S
 //Kernel hex file
 BYPRODUCT_KERNEL_HEX_NAME:FILEPATH=D:/GitHub/Display_Sensors_BLE/build/Display_Sensors_BLE/zephyr/zephyr.hex
 
+//Signed kernel bin file
+BYPRODUCT_KERNEL_SIGNED_BIN_NAME:FILEPATH=D:/GitHub/Display_Sensors_BLE/build/Display_Sensors_BLE/zephyr/zephyr.signed.bin
+
+//Signed kernel hex file
+BYPRODUCT_KERNEL_SIGNED_HEX_NAME:FILEPATH=D:/GitHub/Display_Sensors_BLE/build/Display_Sensors_BLE/zephyr/zephyr.signed.hex
+
 //Selected board
 CACHED_BOARD:STRING=nrf52840dk/nrf52840
 
@@ -123,8 +129,8 @@ CMAKE_CXX_FLAGS_RELEASE:STRING=-O3 -DNDEBUG
 //Flags used by the CXX compiler during RELWITHDEBINFO builds.
 CMAKE_CXX_FLAGS_RELWITHDEBINFO:STRING=-O2 -g -DNDEBUG
 
-//C compiler
-CMAKE_C_COMPILER:STRING=C:/ncs/toolchains/2d382dcd92/opt/zephyr-sdk/arm-zephyr-eabi/bin/arm-zephyr-eabi-gcc.exe
+//Path to a program.
+CMAKE_C_COMPILER:FILEPATH=C:/ncs/toolchains/2d382dcd92/opt/zephyr-sdk/arm-zephyr-eabi/bin/arm-zephyr-eabi-gcc.exe
 
 //A wrapper around 'ar' adding the appropriate '--plugin' option
 // for the GCC compiler
@@ -419,6 +425,9 @@ ZephyrBuildConfiguration_DIR:PATH=C:/ncs/v2.8.0/nrf/share/zephyrbuild-package/cm
 //The directory containing a CMake configuration file for Zephyr.
 Zephyr_DIR:PATH=C:/ncs/v2.8.0/zephyr/share/zephyr-package/cmake
 
+//imgtool sign sysbuild replacement
+imgtool_sign_sysbuild:STRING=--slot-size;0xf4000;--pad-header;--header-size;0x200
+
 //Value Computed by CMake
 lvgl_BINARY_DIR:STATIC=D:/GitHub/Display_Sensors_BLE/build/Display_Sensors_BLE
 
@@ -488,8 +497,6 @@ CMAKE_CXX_FLAGS_MINSIZEREL-ADVANCED:INTERNAL=1
 CMAKE_CXX_FLAGS_RELEASE-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_CXX_FLAGS_RELWITHDEBINFO
 CMAKE_CXX_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
-//ADVANCED property for variable: CMAKE_C_COMPILER
-CMAKE_C_COMPILER-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_C_COMPILER_AR
 CMAKE_C_COMPILER_AR-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_C_COMPILER_RANLIB
@@ -546,7 +553,7 @@ CMAKE_MODULE_LINKER_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_NM
 CMAKE_NM-ADVANCED:INTERNAL=1
 //number of local generators
-CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=193
+CMAKE_NUMBER_OF_MAKEFILES:INTERNAL=194
 //ADVANCED property for variable: CMAKE_OBJCOPY
 CMAKE_OBJCOPY-ADVANCED:INTERNAL=1
 //ADVANCED property for variable: CMAKE_OBJDUMP

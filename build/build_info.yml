@@ -8,12 +8,12 @@ cmake:
   kconfig:
     files:
      - D:/GitHub/Display_Sensors_BLE/build/_sysbuild/empty.conf
-     - D:/GitHub/Display_Sensors_BLE/build/_sysbuild/empty.conf
+     - d:/GitHub/Display_Sensors_BLE/sysbuild.conf
     user-files:
-     - D:/GitHub/Display_Sensors_BLE/build/_sysbuild/empty.conf
+     - d:/GitHub/Display_Sensors_BLE/sysbuild.conf
   sysbuild: true
 version: 0.1.0
 west:
-  command: C:\ncs\toolchains\2d382dcd92\opt\bin\Scripts\west build --build-dir d:/GitHub/Display_Sensors_BLE/build d:/GitHub/Display_Sensors_BLE --pristine --board nrf52840dk/nrf52840 -- -DNCS_TOOLCHAIN_VERSION=NONE -DDEBUG_THREAD_INFO=Off -DDisplay_Sensors_BLE_DEBUG_THREAD_INFO=Off
+  command: C:\ncs\toolchains\2d382dcd92\opt\bin\Scripts\west build --build-dir d:/GitHub/Display_Sensors_BLE/build d:/GitHub/Display_Sensors_BLE --pristine --board nrf52840dk/nrf52840 -- -DNCS_TOOLCHAIN_VERSION=NONE -DDEBUG_THREAD_INFO=Off -DDisplay_Sensors_BLE_DEBUG_THREAD_INFO=Off -Dmcuboot_DEBUG_THREAD_INFO=Off
   topdir: c:\ncs\v2.8.0
   version: 1.2.0

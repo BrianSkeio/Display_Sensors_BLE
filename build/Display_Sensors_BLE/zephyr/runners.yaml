@@ -18,7 +18,7 @@ config:
   # Build outputs:
   elf_file: zephyr.elf
   hex_file: D:/GitHub/Display_Sensors_BLE/build/merged.hex
-  bin_file: zephyr.bin
+  bin_file: D:/GitHub/Display_Sensors_BLE/build/Display_Sensors_BLE/zephyr/zephyr.signed.bin
   # Host tools:
   gdb: C:/ncs/toolchains/2d382dcd92/opt/zephyr-sdk/arm-zephyr-eabi/bin/arm-zephyr-eabi-gdb.exe
 

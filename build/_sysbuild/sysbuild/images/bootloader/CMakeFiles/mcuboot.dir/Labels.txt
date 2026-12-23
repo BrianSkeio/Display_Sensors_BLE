@@ -1,0 +1,13 @@
+# Target labels
+ mcuboot
+# Source files and their labels
+D:/GitHub/Display_Sensors_BLE/build/_sysbuild/sysbuild/images/bootloader/CMakeFiles/mcuboot
+D:/GitHub/Display_Sensors_BLE/build/_sysbuild/sysbuild/images/bootloader/CMakeFiles/mcuboot.rule
+D:/GitHub/Display_Sensors_BLE/build/_sysbuild/sysbuild/images/bootloader/CMakeFiles/mcuboot-complete.rule
+D:/GitHub/Display_Sensors_BLE/build/_sysbuild/sysbuild/images/bootloader/mcuboot-prefix/src/mcuboot-stamp/mcuboot-build.rule
+D:/GitHub/Display_Sensors_BLE/build/_sysbuild/sysbuild/images/bootloader/mcuboot-prefix/src/mcuboot-stamp/mcuboot-configure.rule
+D:/GitHub/Display_Sensors_BLE/build/_sysbuild/sysbuild/images/bootloader/mcuboot-prefix/src/mcuboot-stamp/mcuboot-download.rule
+D:/GitHub/Display_Sensors_BLE/build/_sysbuild/sysbuild/images/bootloader/mcuboot-prefix/src/mcuboot-stamp/mcuboot-install.rule
+D:/GitHub/Display_Sensors_BLE/build/_sysbuild/sysbuild/images/bootloader/mcuboot-prefix/src/mcuboot-stamp/mcuboot-mkdir.rule
+D:/GitHub/Display_Sensors_BLE/build/_sysbuild/sysbuild/images/bootloader/mcuboot-prefix/src/mcuboot-stamp/mcuboot-patch.rule
+D:/GitHub/Display_Sensors_BLE/build/_sysbuild/sysbuild/images/bootloader/mcuboot-prefix/src/mcuboot-stamp/mcuboot-update.rule

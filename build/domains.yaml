@@ -3,5 +3,7 @@ build_dir: D:/GitHub/Display_Sensors_BLE/build
 domains:
   - name: Display_Sensors_BLE
     build_dir: D:/GitHub/Display_Sensors_BLE/build/Display_Sensors_BLE
+  - name: mcuboot
+    build_dir: D:/GitHub/Display_Sensors_BLE/build/mcuboot
 flash_order:
   - Display_Sensors_BLE

@@ -78,6 +78,13 @@ Display_Sensors_BLE_DEBUG_THREAD_INFO:UNINITIALIZED=Off
 //No help, variable specified on the command line.
 NCS_TOOLCHAIN_VERSION:UNINITIALIZED=NONE
 
+//If desired, you can build the application with   SYSbuild configuration
+// settings specified in an alternate .conf file using this parameter.
+//   These settings will override the settings in the application’s
+// SYSBuild config file or its   default .conf file. Multiple files
+// may be listed, e.g. SB_CONF_FILE="sys1.conf sys2.conf"
+SB_CONF_FILE:STRING=d:/GitHub/Display_Sensors_BLE/sysbuild.conf
+
 //No help, variable specified on the command line.
 WEST_PYTHON:UNINITIALIZED=C:/ncs/toolchains/2d382dcd92/opt/bin/python.exe
 
@@ -89,6 +96,12 @@ ZEPHYR_RUNNER_CONFIG_KERNEL_HEX:STRING=
 
 //The directory containing a CMake configuration file for Zephyr.
 Zephyr_DIR:PATH=C:/ncs/v2.8.0/zephyr/share/zephyr-package/cmake
+
+//No help, variable specified on the command line.
+mcuboot_DEBUG_THREAD_INFO:UNINITIALIZED=Off
+
+//Extra config fragments for mcuboot image
+mcuboot_EXTRA_CONF_FILE:STRING=D:/GitHub/Display_Sensors_BLE/sysbuild/mcuboot.conf;C:/ncs/v2.8.0/nrf/subsys/partition_manager/ext_flash_mcuboot_secondary.conf
 
 //Value Computed by CMake
 sysbuild_BINARY_DIR:STATIC=D:/GitHub/Display_Sensors_BLE/build/_sysbuild
@@ -160,6 +173,8 @@ CMAKE_SKIP_RPATH-ADVANCED:INTERNAL=1
 CMAKE_VERBOSE_MAKEFILE-ADVANCED:INTERNAL=1
 //nRF Connect SDK partition managere controlled hex file
 Display_Sensors_BLE_NCS_RUNNER_HEX:INTERNAL=D:/GitHub/Display_Sensors_BLE/build/merged.hex
+//MCUboot signing script
+Display_Sensors_BLE_SIGNING_SCRIPT:INTERNAL=C:/ncs/v2.8.0/nrf/cmake/sysbuild/image_signing.cmake
 //Details about finding Python3
 FIND_PACKAGE_MESSAGE_DETAILS_Python3:INTERNAL=[C:/ncs/toolchains/2d382dcd92/opt/bin/python.exe][cfound components: Interpreter ][v3.12.4(3.8)]
 //Zephyr hardware model version
@@ -172,4 +187,6 @@ _Python3_EXECUTABLE:INTERNAL=C:/ncs/toolchains/2d382dcd92/opt/bin/python.exe
 //Python3 Properties
 _Python3_INTERPRETER_PROPERTIES:INTERNAL=Python;3;12;4;64;;cp312-win_amd64;C:\ncs\toolchains\2d382dcd92\opt\bin\Lib;C:\ncs\toolchains\2d382dcd92\opt\bin\Lib;C:\ncs\toolchains\2d382dcd92\opt\bin\Lib\site-packages;C:\ncs\toolchains\2d382dcd92\opt\bin\Lib\site-packages
 _Python3_INTERPRETER_SIGNATURE:INTERNAL=826f2ad7639a29a8fcf9169b33e3667e
+//devicetree overlay file defined by main application
+mcuboot_DTC_OVERLAY_FILE:INTERNAL=D:/GitHub/Display_Sensors_BLE/sysbuild/mcuboot.overlay
 
