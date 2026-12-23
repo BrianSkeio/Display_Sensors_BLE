@@ -19,6 +19,7 @@
 		zephyr,bt-c2h-uart = &uart0;
 		zephyr,ieee802154 = &ieee802154;
 		zephyr,display = &st7789v;
+		nordic,pm-ext-flash = &mx25r64;
 	};
 	aliases {
 		led0 = &led0;

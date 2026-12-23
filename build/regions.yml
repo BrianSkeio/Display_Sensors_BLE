@@ -1,3 +1,11 @@
+external_flash:
+  base_address: 0x0
+  default_driver_kconfig: CONFIG_NORDIC_QSPI_NOR
+  device: DT_CHOSEN(nordic_pm_ext_flash)
+  dynamic_partition: null
+  name: external_flash
+  placement_strategy: start_to_end
+  size: 0x800000
 flash_primary:
   base_address: 0x0
   default_driver_kconfig: CONFIG_SOC_FLASH_NRF

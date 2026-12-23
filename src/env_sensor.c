@@ -9,6 +9,7 @@
  *           CONFIG_VCNL4040=y CONFIG_VCNL4040_ENABLE_ALS=y
  */
 #include <errno.h>
+#include <math.h>
 
 #include <zephyr/device.h>
 #include <zephyr/drivers/sensor.h>
@@ -16,6 +17,7 @@
 #include <zephyr/logging/log.h>
 #include <zephyr/sys/util.h>
 
+#include "app_cal.h"
 #include "env_sensor.h"
 
 LOG_MODULE_REGISTER(env_sensor, LOG_LEVEL_INF);
@@ -46,6 +48,12 @@ static struct env_data shared;
 static const struct device *const bme = DEVICE_DT_GET_ONE(bosch_bme280);
 static bool bme_ready;
 
+/* Saturation vapour pressure (hPa), Magnus formula */
+static float saturation_hpa(float t_c)
+{
+	return 6.112f * expf(17.62f * t_c / (243.12f + t_c));
+}
+
 static void poll_bme(void)
 {
 	struct sensor_value t, h, p;
@@ -64,10 +72,44 @@ static void poll_bme(void)
 	sensor_channel_get(bme, SENSOR_CHAN_HUMIDITY, &h);
 	sensor_channel_get(bme, SENSOR_CHAN_PRESS, &p);   /* kPa */
 
+	int32_t t_raw = t.val1 * 100 + t.val2 / 10000;
+	uint32_t rh_raw = h.val1 * 100 + h.val2 / 10000;
+	uint32_t p_raw = p.val1 * 1000 + p.val2 / 1000;
+
+	int32_t t_cal = t_raw - CAL_TEMP_OFFSET_X100;
+	uint32_t rh_cal = rh_raw;
+	int32_t p_cal = (int32_t)p_raw + CAL_PRESS_OFFSET_PA;
+
+#if CAL_RH_FROM_TEMP
+	{
+		/* Same absolute humidity, lower temperature -> higher relative humidity */
+		float v = (float)rh_raw * saturation_hpa(t_raw / 100.0f) /
+			  saturation_hpa(t_cal / 100.0f);
+
+		if (v < 0.0f) {
+			v = 0.0f;
+		} else if (v > 10000.0f) {
+			v = 10000.0f;
+		}
+		rh_cal = (uint32_t)(v + 0.5f);
+	}
+#endif
+
+#if CAL_ALTITUDE_M != 0
+	p_cal = (int32_t)((float)p_cal * powf(1.0f - (float)CAL_ALTITUDE_M / 44330.0f, -5.255f));
+#endif
+
+	if (p_cal < 0) {
+		p_cal = 0;
+	}
+
 	k_mutex_lock(&data_lock, K_FOREVER);
-	shared.temp_c_x100 = t.val1 * 100 + t.val2 / 10000;
-	shared.rh_x100 = h.val1 * 100 + h.val2 / 10000;
-	shared.press_pa = p.val1 * 1000 + p.val2 / 1000;
+	shared.temp_raw_x100 = t_raw;
+	shared.rh_raw_x100 = rh_raw;
+	shared.press_raw_pa = p_raw;
+	shared.temp_c_x100 = t_cal;
+	shared.rh_x100 = rh_cal;
+	shared.press_pa = (uint32_t)p_cal;
 	shared.bme_valid = true;
 	k_mutex_unlock(&data_lock);
 }

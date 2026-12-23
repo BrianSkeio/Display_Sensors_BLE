@@ -13,6 +13,7 @@ set_target_properties(${DEVICETREE_TARGET} PROPERTIES "DT_CHOSEN|zephyr,bt-mon-u
 set_target_properties(${DEVICETREE_TARGET} PROPERTIES "DT_CHOSEN|zephyr,bt-c2h-uart" "/soc/uart@40002000")
 set_target_properties(${DEVICETREE_TARGET} PROPERTIES "DT_CHOSEN|zephyr,ieee802154" "/soc/radio@40001000/ieee802154")
 set_target_properties(${DEVICETREE_TARGET} PROPERTIES "DT_CHOSEN|zephyr,display" "/mipi_dbi/st7789v@0")
+set_target_properties(${DEVICETREE_TARGET} PROPERTIES "DT_CHOSEN|nordic,pm-ext-flash" "/soc/qspi@40029000/mx25r6435f@0")
 set_target_properties(${DEVICETREE_TARGET} PROPERTIES "DT_ALIAS|watchdog0" "/soc/watchdog@40010000")
 set_target_properties(${DEVICETREE_TARGET} PROPERTIES "DT_ALIAS|led0" "/leds/led_0")
 set_target_properties(${DEVICETREE_TARGET} PROPERTIES "DT_ALIAS|bootloader-led0" "/leds/led_0")

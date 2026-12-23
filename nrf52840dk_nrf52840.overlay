@@ -19,6 +19,7 @@
 / {
 	chosen {
 		zephyr,display = &st7789v;
+		nordic,pm-ext-flash = &mx25r64;
 	};
 
 	mipi_dbi {

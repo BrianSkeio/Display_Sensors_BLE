@@ -8,9 +8,9 @@ ELF Header:
   Type:                              EXEC (Executable file)
   Machine:                           ARM
   Version:                           0x1
-  Entry point address:               0x5529
+  Entry point address:               0x5b29
   Start of program headers:          52 (bytes into file)
-  Start of section headers:          5134588 (bytes into file)
+  Start of section headers:          5237012 (bytes into file)
   Flags:                             0x5000200, Version5 EABI, soft-float ABI
   Size of this header:               52 (bytes)
   Size of program headers:           32 (bytes)
@@ -23,43 +23,43 @@ Section Headers:
   [Nr] Name              Type            Addr     Off    Size   ES Flg Lk Inf Al
   [ 0]                   NULL            00000000 000000 000000 00      0   0  0
   [ 1] rom_start         PROGBITS        00000000 000120 000100 00 WAX  0   0  4
-  [ 2] text              PROGBITS        00000100 000220 0367d4 00  AX  0   0  8
-  [ 3] .ARM.exidx        ARM_EXIDX       000368d4 0369f4 000008 00  AL  2   0  4
-  [ 4] initlevel         PROGBITS        000368dc 0369fc 0000f8 00   A  0   0  4
-  [ 5] device_area       PROGBITS        000369d4 036af4 000168 00   A  0   0  4
-  [ 6] sw_isr_table      PROGBITS        00036b3c 036c5c 000180 00  WA  0   0  4
-  [ 7] log_const_area    PROGBITS        00036cbc 036ddc 0000d8 00   A  0   0  4
-  [ 8] log_backend_area  PROGBITS        00036d94 036eb4 000020 00   A  0   0  4
-  [ 9] shell_area        PROGBITS        00036db4 036ed4 000030 00   A  0   0  4
-  [10] shell_root_c[...] PROGBITS        00036de4 036f04 00002c 00   A  0   0  4
-  [11] shell_subcmd[...] PROGBITS        00036e10 036f30 0000dc 00   A  0   0  4
-  [12] tbss              NOBITS          00036eec 03700c 000008 00 WAT  0   0  4
-  [13] rodata            PROGBITS        00036ef0 037010 02fdf0 00   A  0   0 16
-  [14] _RTT_SECTION_NAME NOBITS          20000000 067300 0004b8 00  WA  0   0  4
-  [15] .ramfunc          NOBITS          200004b8 066e00 000008 00  WA  0   0  1
-  [16] datas             PROGBITS        200004c0 066e00 00036a 00  WA  0   0  4
-  [17] device_states     PROGBITS        2000082a 06716a 000024 00  WA  0   0  1
-  [18] log_mpsc_pbu[...] PROGBITS        20000850 067190 000040 00  WA  0   0  4
-  [19] log_msg_ptr_area  PROGBITS        20000890 0671d0 000004 00  WA  0   0  4
-  [20] log_dynamic_area  PROGBITS        20000894 0671d4 00006c 00  WA  0   0  4
-  [21] k_mutex_area      PROGBITS        20000900 067240 000078 00  WA  0   0  4
-  [22] k_sem_area        PROGBITS        20000978 0672b8 000018 00  WA  0   0  4
-  [23] bss               NOBITS          20000990 067300 0132ac 00  WA  0   0  8
-  [24] noinit            NOBITS          20013c40 067300 003c80 00  WA  0   0 64
-  [25] .comment          PROGBITS        00000000 0672d4 000040 01  MS  0   0  1
-  [26] .debug_aranges    PROGBITS        00000000 067318 0062f0 00      0   0  8
-  [27] .debug_info       PROGBITS        00000000 06d608 252b03 00      0   0  1
-  [28] .debug_abbrev     PROGBITS        00000000 2c010b 03a7b3 00      0   0  1
-  [29] .debug_line       PROGBITS        00000000 2fa8be 0a7ab6 00      0   0  1
-  [30] .debug_frame      PROGBITS        00000000 3a2374 011c48 00      0   0  4
-  [31] .debug_str        PROGBITS        00000000 3b3fbc 02abb5 01  MS  0   0  1
-  [32] .debug_loc        PROGBITS        00000000 3deb71 0bdfd4 00      0   0  1
-  [33] .debug_ranges     PROGBITS        00000000 49cb48 01aec8 00      0   0  8
-  [34] .ARM.attributes   ARM_ATTRIBUTES  00000000 4b7a10 000032 00      0   0  1
-  [35] .last_section     PROGBITS        000671b8 0672d0 000004 00   A  0   0  1
-  [36] .symtab           SYMTAB          00000000 4b7a44 01c5b0 10     37 5105  4
-  [37] .strtab           STRTAB          00000000 4d3ff4 01173f 00      0   0  1
-  [38] .shstrtab         STRTAB          00000000 4e5733 0001c7 00      0   0  1
+  [ 2] text              PROGBITS        00000100 000220 03714c 00  AX  0   0  8
+  [ 3] .ARM.exidx        ARM_EXIDX       0003724c 03736c 000008 00  AL  2   0  4
+  [ 4] initlevel         PROGBITS        00037254 037374 0000f8 00   A  0   0  4
+  [ 5] device_area       PROGBITS        0003734c 03746c 000168 00   A  0   0  4
+  [ 6] sw_isr_table      PROGBITS        000374b4 0375d4 000180 00  WA  0   0  4
+  [ 7] log_const_area    PROGBITS        00037634 037754 0000d8 00   A  0   0  4
+  [ 8] log_backend_area  PROGBITS        0003770c 03782c 000020 00   A  0   0  4
+  [ 9] shell_area        PROGBITS        0003772c 03784c 000030 00   A  0   0  4
+  [10] shell_root_c[...] PROGBITS        0003775c 03787c 00002c 00   A  0   0  4
+  [11] shell_subcmd[...] PROGBITS        00037788 0378a8 0000dc 00   A  0   0  4
+  [12] tbss              NOBITS          00037864 037984 000008 00 WAT  0   0  4
+  [13] rodata            PROGBITS        00037870 037990 041a28 00   A  0   0 16
+  [14] _RTT_SECTION_NAME NOBITS          20000000 0798c0 0004b8 00  WA  0   0  4
+  [15] .ramfunc          NOBITS          200004b8 0793b8 000008 00  WA  0   0  1
+  [16] datas             PROGBITS        200004c0 0793b8 000372 00  WA  0   0  4
+  [17] device_states     PROGBITS        20000832 07972a 000024 00  WA  0   0  1
+  [18] log_mpsc_pbu[...] PROGBITS        20000858 079750 000040 00  WA  0   0  4
+  [19] log_msg_ptr_area  PROGBITS        20000898 079790 000004 00  WA  0   0  4
+  [20] log_dynamic_area  PROGBITS        2000089c 079794 00006c 00  WA  0   0  4
+  [21] k_mutex_area      PROGBITS        20000908 079800 000078 00  WA  0   0  4
+  [22] k_sem_area        PROGBITS        20000980 079878 000018 00  WA  0   0  4
+  [23] bss               NOBITS          20000998 0798c0 0132c8 00  WA  0   0  8
+  [24] noinit            NOBITS          20013c80 0798c0 003c80 00  WA  0   0 64
+  [25] .comment          PROGBITS        00000000 079894 000040 01  MS  0   0  1
+  [26] .debug_aranges    PROGBITS        00000000 0798d8 0063d8 00      0   0  8
+  [27] .debug_info       PROGBITS        00000000 07fcb0 255bab 00      0   0  1
+  [28] .debug_abbrev     PROGBITS        00000000 2d585b 03b13a 00      0   0  1
+  [29] .debug_line       PROGBITS        00000000 310995 0a8f78 00      0   0  1
+  [30] .debug_frame      PROGBITS        00000000 3b9910 011e94 00      0   0  4
+  [31] .debug_str        PROGBITS        00000000 3cb7a4 02af04 01  MS  0   0  1
+  [32] .debug_loc        PROGBITS        00000000 3f66a8 0be793 00      0   0  1
+  [33] .debug_ranges     PROGBITS        00000000 4b4e40 01b068 00      0   0  8
+  [34] .ARM.attributes   ARM_ATTRIBUTES  00000000 4cfea8 000032 00      0   0  1
+  [35] .last_section     PROGBITS        00079778 079890 000004 00   A  0   0  1
+  [36] .symtab           SYMTAB          00000000 4cfedc 01cdb0 10     37 5190  4
+  [37] .strtab           STRTAB          00000000 4ecc8c 011ac0 00      0   0  1
+  [38] .shstrtab         STRTAB          00000000 4fe74c 0001c7 00      0   0  1
 Key to Flags:
   W (write), A (alloc), X (execute), M (merge), S (strings), I (info),
   L (link order), O (extra OS processing required), G (group), T (TLS),
@@ -68,13 +68,13 @@ Key to Flags:
 
 Program Headers:
   Type           Offset   VirtAddr   PhysAddr   FileSiz MemSiz  Flg Align
-  EXIDX          0x0369f4 0x000368d4 0x000368d4 0x00008 0x00008 R   0x4
-  LOAD           0x000120 0x00000000 0x00000000 0x66ce0 0x66ce0 RWE 0x10
-  LOAD           0x000000 0x200004b8 0x00066ce0 0x00000 0x00008 RW  0x1
-  LOAD           0x066e00 0x200004c0 0x00066ce8 0x004d0 0x004d0 RW  0x4
-  LOAD           0x0672d0 0x000671b8 0x000671b8 0x00004 0x00004 R   0x1
-  LOAD           0x000000 0x20000000 0x20000000 0x00000 0x178c0 RW  0x40
-  TLS            0x03700c 0x00036eec 0x00036eec 0x00000 0x00008 R   0x4
+  EXIDX          0x03736c 0x0003724c 0x0003724c 0x00008 0x00008 R   0x4
+  LOAD           0x000120 0x00000000 0x00000000 0x79298 0x79298 RWE 0x10
+  LOAD           0x000000 0x200004b8 0x00079298 0x00000 0x00008 RW  0x1
+  LOAD           0x0793b8 0x200004c0 0x000792a0 0x004d8 0x004d8 RW  0x4
+  LOAD           0x079890 0x00079778 0x00079778 0x00004 0x00004 R   0x1
+  LOAD           0x000000 0x20000000 0x20000000 0x00000 0x17900 RW  0x40
+  TLS            0x037984 0x00037864 0x00037864 0x00000 0x00008 R   0x4
 
  Section to Segment mapping:
   Segment Sections...

@@ -3,6 +3,11 @@ app:
   end_address: 0x100000
   region: flash_primary
   size: 0x100000
+external_flash:
+  address: 0x0
+  end_address: 0x800000
+  region: external_flash
+  size: 0x800000
 sram_primary:
   address: 0x20000000
   end_address: 0x20040000
