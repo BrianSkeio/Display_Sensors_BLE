@@ -1,6 +1,6 @@
 {
     "format-version": 1,
-    "time": 1797997288,
+    "time": 1798007241,
     "files": [
         {
             "type": "application",
@@ -10,10 +10,10 @@
             "image_index": "0",
             "slot_index_primary": "1",
             "slot_index_secondary": "2",
-            "version_MCUBOOT": "1.0.0+0",
-            "size": 498196,
+            "version_MCUBOOT": "1.0.1+0",
+            "size": 638743,
             "file": "Display_Sensors_BLE.signed.bin",
-            "modtime": 1797997286
+            "modtime": 1798007238
         }
     ],
     "name": "Display_Sensors_BLE"

@@ -35,6 +35,7 @@
 #include <lvgl.h>
 
 #include "env_sensor.h"
+#include "ble_ota.h"
 
 LOG_MODULE_REGISTER(app, LOG_LEVEL_INF);
 
@@ -359,7 +360,12 @@ int main(void)
 
 	/* Sensors: check them, then start one reading thread per sensor */
 	if(env_sensor_init() == 0)
+	{
 		env_sensor_start();
+		int ble_err = ble_ota_init();
+		if(ble_err)
+			printk("BLE init failed (%d)\n", ble_err);
+	}
 	else
 		LOG_ERR("No sensor available");
 

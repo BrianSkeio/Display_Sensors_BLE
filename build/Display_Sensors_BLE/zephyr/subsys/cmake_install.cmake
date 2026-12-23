@@ -139,6 +139,16 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
+  include("D:/GitHub/Display_Sensors_BLE/build/Display_Sensors_BLE/zephyr/subsys/bluetooth/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
+  include("D:/GitHub/Display_Sensors_BLE/build/Display_Sensors_BLE/zephyr/subsys/dfu/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
   include("D:/GitHub/Display_Sensors_BLE/build/Display_Sensors_BLE/zephyr/subsys/shell/cmake_install.cmake")
 endif()
 

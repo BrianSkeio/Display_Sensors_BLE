@@ -42,3 +42,13 @@ if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   include("D:/GitHub/Display_Sensors_BLE/build/Display_Sensors_BLE/modules/nrfxlib/nrfxlib/crypto/cmake_install.cmake")
 endif()
 
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
+  include("D:/GitHub/Display_Sensors_BLE/build/Display_Sensors_BLE/modules/nrfxlib/nrfxlib/softdevice_controller/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
+  include("D:/GitHub/Display_Sensors_BLE/build/Display_Sensors_BLE/modules/nrfxlib/nrfxlib/mpsl/cmake_install.cmake")
+endif()
+

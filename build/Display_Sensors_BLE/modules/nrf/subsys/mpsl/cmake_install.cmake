@@ -39,6 +39,16 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
+  include("D:/GitHub/Display_Sensors_BLE/build/Display_Sensors_BLE/modules/nrf/subsys/mpsl/init/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
+  include("D:/GitHub/Display_Sensors_BLE/build/Display_Sensors_BLE/modules/nrf/subsys/mpsl/fem/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
   include("D:/GitHub/Display_Sensors_BLE/build/Display_Sensors_BLE/modules/nrf/subsys/mpsl/cx/cmake_install.cmake")
 endif()
 
